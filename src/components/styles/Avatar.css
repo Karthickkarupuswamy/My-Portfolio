@@ -1,0 +1,97 @@
+.avatar-container {
+  pointer-events: none;
+}
+
+.avatar-model {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.avatar-figure {
+  position: relative;
+  z-index: 3;
+  height: 90%;
+  width: auto;
+  max-width: min(460px, 62vw);
+  object-fit: contain;
+  object-position: bottom center;
+  filter:
+    drop-shadow(0 28px 48px rgba(0, 0, 0, 0.48))
+    drop-shadow(0 0 18px rgba(71, 158, 222, 0.08));
+  transform-style: preserve-3d;
+  will-change: transform;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  animation: avatarFloat 7.5s ease-in-out infinite;
+}
+
+.avatar-loaded .avatar-figure {
+  opacity: 1;
+}
+
+.avatar-glow {
+  position: absolute;
+  width: min(420px, 70vw);
+  height: min(420px, 70vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 179, 255, 0.28) 0%, rgba(94, 179, 255, 0.05) 45%, transparent 70%);
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  filter: blur(8px);
+}
+
+.avatar-grid {
+  position: absolute;
+  inset: 12% 18% 8%;
+  z-index: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(94, 179, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 179, 255, 0.22) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 78%);
+}
+
+.avatar-rim {
+  background: radial-gradient(circle, #5eb3ff 0%, #1f6fb5 55%, transparent 75%);
+  box-shadow: inset 40px 30px 70px rgba(20, 90, 160, 0.45);
+  opacity: 0.55;
+}
+
+.avatar-loaded .avatar-rim {
+  opacity: 0.7;
+}
+
+@keyframes avatarFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-figure {
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .avatar-figure {
+    height: 82%;
+    max-width: min(420px, 100%);
+    animation: none;
+  }
+
+  .avatar-grid {
+    inset: 18% 10% 10%;
+  }
+}

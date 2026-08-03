@@ -1,0 +1,48 @@
+.cinematic-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 22%, rgba(42, 92, 128, 0.09), transparent 34%),
+    linear-gradient(180deg, #080c12 0%, #090f16 48%, #06090e 100%);
+}
+
+.cinematic-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(1, 4, 7, 0.34), transparent 20%, transparent 80%, rgba(1, 4, 7, 0.34)),
+    radial-gradient(ellipse at center, transparent 38%, rgba(2, 5, 8, 0.42) 100%);
+}
+
+.cinematic-backdrop canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.82;
+}
+
+@media (pointer: coarse) {
+  .cinematic-backdrop canvas {
+    opacity: 0.58;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .cinematic-backdrop canvas {
+    opacity: 0.36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-backdrop canvas {
+    opacity: 0.42;
+  }
+}

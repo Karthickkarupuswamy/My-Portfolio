@@ -1,0 +1,196 @@
+.icons-section {
+  position: fixed;
+  max-width: var(--cMaxWidth);
+  width: var(--cWidth);
+  bottom: 0;
+  z-index: 99;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.social-icons {
+  position: absolute;
+  left: -20px;
+  bottom: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 999;
+  padding: 10px;
+}
+.social-icons:hover {
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #f2f8fc;
+}
+.social-icons span {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  display: flex;
+  place-content: center;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.social-icons span::before,
+.social-icons span::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.45s ease,
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.social-icons span::before {
+  z-index: -1;
+  border: 1px solid rgba(145, 207, 251, 0.45);
+  background: radial-gradient(
+    circle at 35% 28%,
+    rgba(255, 255, 255, 0.2),
+    rgba(94, 179, 255, 0.12) 38%,
+    rgba(6, 12, 18, 0.74) 72%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 20px rgba(94, 179, 255, 0.18);
+  transform: scale(0.65) rotate(-18deg);
+}
+.social-icons span::after {
+  inset: -2px;
+  z-index: -2;
+  border: 1px solid rgba(94, 179, 255, 0.2);
+  box-shadow: 0 0 32px rgba(94, 179, 255, 0.16);
+  transform: scale(0.45);
+}
+.social-icons a {
+  --siLeft: 50%;
+  --siTop: 50%;
+  position: absolute;
+  left: var(--siLeft, 50%);
+  top: var(--siTop, 50%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  font-size: 23px;
+  will-change: left, top;
+  color: rgba(238, 242, 246, 0.82);
+  transition:
+    color 0.3s ease,
+    filter 0.4s ease,
+    scale 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    rotate 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social-icons span:hover::before {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+
+  .social-icons span:hover::after {
+    opacity: 0.8;
+    transform: scale(1);
+    animation: socialOrbit 2.8s linear infinite;
+  }
+
+  .social-icons span:hover a {
+    color: #f2f8fc;
+    scale: 1.12;
+    rotate: -6deg;
+    filter: drop-shadow(0 0 8px rgba(125, 199, 250, 0.52));
+  }
+
+  .social-icons span:nth-child(2):hover a {
+    rotate: 6deg;
+  }
+}
+
+@keyframes socialOrbit {
+  50% {
+    transform: scale(1.14) rotate(180deg);
+    opacity: 0.38;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 0.8;
+  }
+}
+.resume-button {
+  position: absolute;
+  z-index: 99;
+  display: flex;
+  gap: 5px;
+  bottom: 40px;
+  right: 0;
+  width: auto;
+  text-wrap: nowrap;
+  letter-spacing: 4px;
+  font-size: 15px;
+  line-height: 15px;
+  font-weight: 600;
+  color: #5e5e5e;
+  cursor: pointer;
+  transition: 0.5s;
+  transform-origin: left bottom;
+  transform: translateX(100%) rotateZ(-90deg);
+}
+.resume-button:hover {
+  color: #fff;
+}
+div.resume-button span {
+  color: #fff;
+  font-size: 17px;
+  margin-top: -1px;
+  display: flex;
+  align-items: center;
+}
+.check-line {
+  position: fixed;
+  top: 655px;
+  left: 0;
+  height: 1px;
+  background-color: #ffffff;
+  width: 100%;
+  z-index: 99999;
+}
+@media only screen and (min-width: 900px) {
+  .social-icons {
+    display: flex;
+    gap: 20px;
+  }
+  .social-icons a {
+    font-size: 28px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .social-icons {
+    display: none;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .resume-button {
+    transform: none;
+    font-size: 20px;
+    line-height: 20px;
+  }
+  div.resume-button span {
+    font-size: 23px;
+    margin-top: -1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-icons span:hover::after {
+    animation: none;
+  }
+
+  .social-icons span::before,
+  .social-icons span::after,
+  .social-icons a {
+    transition-duration: 0.01ms;
+  }
+}
