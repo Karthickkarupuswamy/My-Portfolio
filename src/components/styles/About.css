@@ -102,8 +102,10 @@
     width: var(--cWidth);
     justify-content: right;
     max-width: 1920px;
-    height: var(--vh);
-    padding: 0px;
+    min-height: var(--vh);
+    height: auto;
+    padding: 60px 0;
+    box-sizing: border-box;
     opacity: 1;
   }
   .about-me {
